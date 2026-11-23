@@ -1,0 +1,17 @@
+server:
+  shutdown: graceful
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 25s
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:55432/trpg}
+    username: ${DATABASE_USER:trpg}
+    password: ${DATABASE_PASSWORD:trpg-local}
+    hikari:
+      maximum-pool-size: 4
+      connection-timeout: 3000
+  jdbc:
+    template:
+      query-timeout: 5s
